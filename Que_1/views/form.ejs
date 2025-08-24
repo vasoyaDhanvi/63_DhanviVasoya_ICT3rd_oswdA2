@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Registration</title></head>
+<body>
+  <h2>User Registration Form</h2>
+  <form action="/register" method="POST" enctype="multipart/form-data">
+    Username: <input type="text" name="username" value="<%= old.username || '' %>"/><span><%= errors.username?.msg || '' %></span><br>
+
+    Email: <input type="email" name="email" value="<%= old.email || '' %>"/><span><%= errors.email?.msg || '' %></span><br>
+
+    Password: <input type="password" name="password"/><span><%= errors.password?.msg || '' %></span><br>
+
+    Confirm Password: <input type="password" name="confirm_password"/><span><%= errors.confirm_password?.msg || '' %></span><br>
+
+    Gender:
+    <input type="radio" name="gender" value="Male" <%= old.gender === 'Male' ? 'checked' : '' %>> Male
+    <input type="radio" name="gender" value="Female" <%= old.gender === 'Female' ? 'checked' : '' %>> Female
+    <span><%= errors.gender?.msg || '' %></span><br>
+
+    Hobbies:
+    <input type="checkbox" name="hobbies" value="Reading">Reading
+    <input type="checkbox" name="hobbies" value="Traveling">Traveling
+    <input type="checkbox" name="hobbies" value="Gaming">Gaming
+    <span><%= errors.hobbies?.msg || '' %></span><br>
+
+    Profile Pic: <input type="file" name="profile"><br>
+    Other Pics: <input type="file" name="pics" multiple><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

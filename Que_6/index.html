@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Weather App</title>
+</head>
+<body>
+  <h2>Weather App</h2>
+  <input type="text" id="city" placeholder="Enter city">
+  <button onclick="getWeather()">Get Weather</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function getWeather() {
+      const city = document.getElementById("city").value;
+      const res = await fetch(`http://localhost:5000/weather/${city}`);
+      const data = await res.json();
+
+      if (data.error) {
+        document.getElementById("result").innerHTML = "Error: " + data.error;
+      } else {
+        document.getElementById("result").innerHTML =
+          `<h3>${data.name}</h3>
+           <p>Temperature: ${data.main.temp} °C</p>
+           <p>Weather: ${data.weather[0].description}</p>`;
+      }
+    }
+  </script>
+</body>
+</html>

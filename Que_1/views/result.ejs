@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>Result</title></head>
+<body>
+  <h2>Registration Details</h2>
+  <table border="1" cellpadding="10">
+    <tr><td>Username</td><td><%= data.username %></td></tr>
+    <tr><td>Email</td><td><%= data.email %></td></tr>
+    <tr><td>Gender</td><td><%= data.gender %></td></tr>
+    <tr><td>Hobbies</td><td><%= data.hobbies.join(', ') %></td></tr>
+    <tr>
+      <td>Profile Pic</td>
+      <td>
+        <img src="/uploads/<%= data.profile %>" width="100"/><br>
+        <a href="/download/<%= data.profile %>">Download Profile Pic</a>
+      </td>
+    </tr>
+    <tr>
+      <td>Other Pics</td>
+      <td>
+        <% data.otherPics.forEach(pic => { %>
+          <img src="/uploads/<%= pic %>" width="100"/>
+          <a href="/download/<%= pic %>">Download</a><br>
+        <% }) %>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
